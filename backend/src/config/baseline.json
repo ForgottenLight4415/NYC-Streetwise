@@ -2,100 +2,100 @@
   "_id": "v1",
   "perBucket": {
     "heatHotWater": {
-      "median": 32,
+      "median": 35,
       "p90": 169,
-      "mean": 92.25,
-      "max": 6391,
+      "mean": 89.78,
+      "max": 5806,
       "zeroShare": 0.044,
       "n": 250
     },
     "unsanitaryCondition": {
-      "median": 10,
-      "p90": 48,
-      "mean": 20.6,
+      "median": 11,
+      "p90": 47,
+      "mean": 20.43,
       "max": 195,
       "zeroShare": 0.112,
       "n": 250
     },
     "plumbing": {
-      "median": 9,
-      "p90": 56,
-      "mean": 22.38,
+      "median": 10,
+      "p90": 59,
+      "mean": 22.68,
       "max": 237,
       "zeroShare": 0.12,
       "n": 250
     },
     "repairs": {
-      "median": 10,
+      "median": 11,
       "p90": 67,
-      "mean": 24.91,
-      "max": 305,
-      "zeroShare": 0.136,
+      "mean": 25.2,
+      "max": 304,
+      "zeroShare": 0.144,
       "n": 250
     },
     "electricGas": {
       "median": 7,
-      "p90": 45,
-      "mean": 15.92,
-      "max": 216,
-      "zeroShare": 0.168,
+      "p90": 48,
+      "mean": 16.55,
+      "max": 214,
+      "zeroShare": 0.176,
       "n": 250
     },
     "buildingSafety": {
-      "median": 1,
-      "p90": 15,
-      "mean": 6.16,
-      "max": 159,
-      "zeroShare": 0.364,
+      "median": 2,
+      "p90": 13,
+      "mean": 6.18,
+      "max": 156,
+      "zeroShare": 0.372,
       "n": 250
     },
     "noise": {
-      "median": 1014,
-      "p90": 3875,
-      "mean": 2276.86,
-      "max": 171718,
+      "median": 1000,
+      "p90": 3775,
+      "mean": 2165.59,
+      "max": 150820,
       "zeroShare": 0,
-      "n": 250
+      "n": 248
     },
     "parking": {
-      "median": 1330,
-      "p90": 2794,
-      "mean": 1686.41,
-      "max": 19423,
+      "median": 1326,
+      "p90": 3001,
+      "mean": 1719.8,
+      "max": 19680,
       "zeroShare": 0,
-      "n": 250
+      "n": 248
     },
     "streetCondition": {
-      "median": 105,
-      "p90": 222,
-      "mean": 126.47,
-      "max": 579,
+      "median": 108,
+      "p90": 229,
+      "mean": 128.59,
+      "max": 605,
       "zeroShare": 0,
-      "n": 250
+      "n": 248
     },
     "sanitation": {
-      "median": 306,
-      "p90": 723,
-      "mean": 375.91,
-      "max": 1854,
+      "median": 309,
+      "p90": 720,
+      "mean": 371.94,
+      "max": 1787,
       "zeroShare": 0,
-      "n": 250
+      "n": 248
     },
     "infrastructure": {
-      "median": 313,
-      "p90": 644,
-      "mean": 352.33,
-      "max": 1207,
+      "median": 308,
+      "p90": 620,
+      "mean": 341.65,
+      "max": 1223,
       "zeroShare": 0,
-      "n": 250
+      "n": 248
     },
     "publicSafety": {
-      "median": 62,
-      "p90": 479,
-      "mean": 182.41,
-      "max": 2430,
-      "zeroShare": 0.036,
-      "n": 250
+      "median": 61,
+      "p90": 495,
+      "mean": 180.72,
+      "max": 2448,
+      "zeroShare": 0.028,
+      "n": 248
     }
   },
   "radiusMeters": {
@@ -103,15 +103,15 @@
     "block": 350
   },
   "windowMonths": 24,
-  "sampleSize": 250,
+  "sampleSize": 248,
   "sampleRequested": 250,
   "perTierSamples": {
     "building": 250,
-    "block": 250
+    "block": 248
   },
   "sampleSources": {
     "building": "HPD building-interior complaints",
     "block": "all complaint types"
   },
-  "computedAt": "2026-10-02T13:40:26.640Z"
+  "computedAt": "2026-12-03T08:55:57.713Z"
 }
