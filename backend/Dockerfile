@@ -3,17 +3,16 @@
 # node:22-alpine matches the host Node (v22.16) and satisfies engines >=20.6.
 # musl is a non-issue here: express and mongodb are pure JS, and the one
 # musl-hostile package (mongodb-memory-server) is a devDependency that
-# --omit=dev leaves out. Tests stay on the host.
+# --production leaves out. Tests stay on the host.
 FROM node:22-alpine
 
 ENV NODE_ENV=production
 
 WORKDIR /app
 
-# Manifests first so the dependency layer only reinvalidates when they change,
-# not on every source edit.
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+# Copy dependency manifests
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --production
 
 # scripts/ ships too, so `docker compose exec backend npm run baseline` and the
 # verify:* tools are runnable inside the container.
