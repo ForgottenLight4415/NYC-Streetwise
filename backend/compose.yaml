@@ -29,11 +29,12 @@ services:
       # this line, so the dev default stays the safe one.
       MONGODB_URI: ${MONGODB_URI_OVERRIDE:-mongodb://mongo:27017}
       MONGODB_DB: ${MONGODB_DB:-nyc-streetwise-dev}
-      # No Ollama container by design. If `ollama serve` is running on the
+      # No Ollama or LM Studio container by design. If `ollama serve` or `lms server start` is running on the
       # host this reaches it; if it is not, explain.js catches the connection
       # refusal and serves deterministic template text. Set AI_PROVIDER=gemini
       # in .env to use the hosted model instead.
       OLLAMA_ENDPOINT: http://host.docker.internal:11434/api/generate
+      LMSTUDIO_ENDPOINT: http://host.docker.internal:1234/v1/chat/completions
     extra_hosts:
       # No-op on Docker Desktop, required on Linux.
       - "host.docker.internal:host-gateway"

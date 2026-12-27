@@ -4,6 +4,7 @@ import { BUCKET_NAMES } from "../src/config/constants.js";
 import { cleanExplanation, AIError } from "../src/providers/ai/shared.js";
 import { generateExplanation as ollama } from "../src/providers/ai/ollama.js";
 import { generateExplanation as gemini } from "../src/providers/ai/gemini.js";
+import { generateExplanation as lmstudio } from "../src/providers/ai/lmstudio.js";
 import { getAdapter } from "../src/providers/ai/index.js";
 import {
   AI_MODELS,
@@ -311,6 +312,8 @@ describe("adapter factory", () => {
     expect(getAdapter()).toBe(gemini);
     process.env.AI_PROVIDER = "ollama";
     expect(getAdapter()).toBe(ollama);
+    process.env.AI_PROVIDER = "lmstudio";
+    expect(getAdapter()).toBe(lmstudio);
   });
 
   // getAdapter throws "unknown AI_PROVIDER" for an unrecognised provider instead of defaulting.
@@ -319,6 +322,38 @@ describe("adapter factory", () => {
     // template and nobody notices the AI feature is dead.
     process.env.AI_PROVIDER = "openai";
     expect(() => getAdapter()).toThrow(/unknown AI_PROVIDER/);
+  });
+});
+
+describe("lmstudio adapter", () => {
+  const reply = (content, finish_reason = "stop") =>
+    jsonResponse({ choices: [{ message: { content }, finish_reason }] });
+
+  it("sends the prompt as a chat message with thinking off", async () => {
+    fetchSpy.mockResolvedValue(reply("Noise is high here."));
+    expect(await lmstudio(INPUT)).toBe("Noise is high here.");
+
+    const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
+    expect(body.model).toBe(AI_MODELS.lmstudio);
+    expect(body.messages).toEqual([
+      { role: "user", content: buildOverallSummaryPrompt(INPUT) },
+    ]);
+    expect(body.reasoning_effort).toBe("none");
+  });
+
+  it("reports an unreachable server", async () => {
+    fetchSpy.mockRejectedValue(new Error("fetch failed"));
+    await expect(lmstudio(INPUT)).rejects.toThrow(/lmstudio unreachable/);
+  });
+
+  it("carries the status on a non-200", async () => {
+    fetchSpy.mockResolvedValue(jsonResponse({ error: "no model" }, 404));
+    await expect(lmstudio(INPUT)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("rejects a truncated reply", async () => {
+    fetchSpy.mockResolvedValue(reply("Living here, you would", "length"));
+    await expect(lmstudio(INPUT)).rejects.toThrow(/length/);
   });
 });
 

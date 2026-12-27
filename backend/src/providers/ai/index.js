@@ -1,6 +1,7 @@
 import { AI_PROVIDERS, DEFAULT_AI_PROVIDER } from "../../config/constants.js";
 import { generateExplanation as ollama } from "./ollama.js";
 import { generateExplanation as gemini } from "./gemini.js";
+import { generateExplanation as lmstudio } from "./lmstudio.js";
 import { AIError } from "./shared.js";
 
 // The ONLY place in the codebase allowed to branch on AI_PROVIDER.
@@ -11,6 +12,7 @@ import { AIError } from "./shared.js";
 const ADAPTERS = {
   [AI_PROVIDERS.ollama]: ollama,
   [AI_PROVIDERS.gemini]: gemini,
+  [AI_PROVIDERS.lmstudio]: lmstudio,
 };
 
 /** Read at call time, not import time, so tests and Vercel can set it late. */

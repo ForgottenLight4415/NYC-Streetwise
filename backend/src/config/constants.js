@@ -566,10 +566,11 @@ export const CACHE_TTL_SECONDS = 24 * 60 * 60;
 export const AI_PROVIDERS = {
   ollama: "ollama",
   gemini: "gemini",
+  lmstudio: "lmstudio",
 };
 
 /** Used when AI_PROVIDER is unset. Local dev is the default environment. */
-export const DEFAULT_AI_PROVIDER = AI_PROVIDERS.ollama;
+export const DEFAULT_AI_PROVIDER = AI_PROVIDERS.lmstudio;
 
 /**
  * Model strings live HERE and nowhere else — CLAUDE.md calls this out
@@ -592,6 +593,7 @@ export const DEFAULT_AI_PROVIDER = AI_PROVIDERS.ollama;
 export const AI_MODELS = {
   ollama: process.env.OLLAMA_MODEL || "llama3.1:8b",
   gemini: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  lmstudio: process.env.LMSTUDIO_MODEL || "google/gemma-4-e2b",
 };
 
 /**
@@ -616,6 +618,9 @@ export const GEMINI_THINKING_BUDGET =
 
 export const OLLAMA_ENDPOINT =
   process.env.OLLAMA_ENDPOINT || "http://localhost:11434/api/generate";
+
+export const LMSTUDIO_ENDPOINT =
+  process.env.LMSTUDIO_ENDPOINT || "http://localhost:1234/v1/chat/completions";
 
 export const GEMINI_ENDPOINT_BASE =
   "https://generativelanguage.googleapis.com/v1beta/models";
@@ -642,6 +647,7 @@ export const AI_MAX_OUTPUT_TOKENS = 180;
 export const AI_TIMEOUT_MS = {
   ollama: 45000,
   gemini: 12000,
+  lmstudio: 45000,
 };
 
 /** Explanations must be short enough to sit under a score without wrapping forever. */
