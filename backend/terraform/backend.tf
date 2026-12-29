@@ -53,7 +53,7 @@ resource "kubernetes_deployment_v1" "backend" {
               port = 3001
             }
             initial_delay_seconds = 10
-            period_seconds        = 5
+            period_seconds        = 10
           }
         }
       }
