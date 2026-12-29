@@ -11,6 +11,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 # Copy dependency manifests
+COPY public ./public
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile --production
 

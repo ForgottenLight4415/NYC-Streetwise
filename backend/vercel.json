@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
+  "rewrites": [
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ],
   "crons": [
     { "path": "/api/warm", "schedule": "0 6 * * *" },
     { "path": "/api/refresh-amenities", "schedule": "0 6 1 * *" }
