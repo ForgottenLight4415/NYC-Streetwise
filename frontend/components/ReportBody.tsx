@@ -154,12 +154,12 @@ export function ReportBody({
   const topRowCount = COMPLAINT_CATEGORIES.length + (transitCat ? 1 : 0);
   const complaintGridClass =
     layout === "page"
-      ? `mt-4 grid gap-4 ${AMENITY_COLS[topRowCount] ?? "md:grid-cols-2"}`
-      : "mt-4 flex flex-col gap-4";
+      ? `mt-3 grid gap-3 ${AMENITY_COLS[topRowCount] ?? "md:grid-cols-2"}`
+      : "mt-3 flex flex-col gap-3";
   const amenityGridClass =
     layout === "page"
-      ? `mt-4 grid gap-4 ${AMENITY_COLS[otherAmenityCats.length] ?? "md:grid-cols-2"}`
-      : "mt-4 flex flex-col gap-4";
+      ? `mt-3 grid gap-3 ${AMENITY_COLS[otherAmenityCats.length] ?? "md:grid-cols-2"}`
+      : "mt-3 flex flex-col gap-3";
 
   // panels itself is a fresh object literal every render (useReportPanels has
   // no memoization of its own), so it can't be the useMemo dep either -
@@ -213,7 +213,7 @@ export function ReportBody({
         // reading room (3/5), the radar + KPI tiles are glanceable numbers
         // that need less (2/5). Stacks to one column below `lg` rather than
         // squeezing both into a narrow phone width.
-        <div className="grid gap-4 lg:grid-cols-5">
+        <div className="grid gap-3 lg:grid-cols-5">
           <div className="min-w-0 lg:col-span-3">
             <VerdictBanner
               report={report}
@@ -242,7 +242,7 @@ export function ReportBody({
         />
       )}
 
-      <div className="mt-4">
+      <div className="mt-3">
         <OverviewHeader report={report} coords={coords} />
       </div>
 
@@ -320,7 +320,7 @@ export function ReportBody({
       )}
 
       {layout === "column" && showRadar && (
-        <div className="mt-4">
+        <div className="mt-3">
           <ScoreRadar axes={radarAxes} />
         </div>
       )}
@@ -330,7 +330,7 @@ export function ReportBody({
           Only the compare ("column") layout, which has no rail, keeps them
           here. */}
       {layout === "column" && (
-        <div className="mt-4">
+        <div className="mt-3">
           <MapPanelLazy
             centerLat={coords.lat}
             centerLng={coords.lng}
@@ -386,7 +386,7 @@ export function ReportBody({
           it moved into the main column's top 5-column split, alongside
           OverviewHeader's radar (see above) - so this rail is just "what's
           changed lately" (ActivitySpine) followed by the map. */}
-      <div className="mt-4 flex flex-col gap-4 xl:sticky xl:top-20 xl:mt-0">
+      <div className="mt-3 flex flex-col gap-4 xl:sticky xl:top-20 xl:mt-0">
         <ActivitySpine
           lat={coords.lat}
           lng={coords.lng}
