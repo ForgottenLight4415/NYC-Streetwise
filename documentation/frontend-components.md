@@ -74,7 +74,7 @@ given their own section — read the source directly for those.
   scrolls away with the page.
 - **`VerdictBanner.tsx`** — the headline: two bands side by side (Liveability
   from the two complaint tiers via `overallBand`, Access from however many
-  amenity tiers are present via `overallAmenityBand`), each with its own
+  amenity tiers are present via `overallAccess`), each with its own
   one-line "why" (`lib/score.ts#explainVerdict`/`explainAccess`), plus the
   AI-generated whole-report `summary` underneath. The summary starts as
   deterministic template text and swaps to real AI text via

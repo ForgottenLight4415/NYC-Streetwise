@@ -131,12 +131,18 @@ this file marks where they used to live; nothing renders or expects them.
   (excellent/typical/carDependent) — deliberately separate copy, since
   "fair" reads as a complaint about a place while an amenity band is a
   distance fact.
-- **`overallBand(...bands)`** / **`overallAmenityBand(...bands)`** — worst
-  band across any number of sections, one per vocabulary (variadic, so
-  passing 2, 3, or 6 sections all work; zero args returns the vocabulary's
-  best band, the correct identity for a worst-of fold).
-- **`meanScore(...scores)`** — plain rounded mean, the headline number for a
-  multi-section summary (Liveability, Access).
+- **`CATEGORY_BAND_LABEL`** — `BAND_LABEL` as shown on a single category card,
+  where `carDependent` reads "Limited" (the overall Access badge keeps "Car
+  Dependent").
+- **`overallBand(...bands)`** — worst band across any number of complaint
+  sections (variadic; zero args returns `good`, the correct identity for a
+  worst-of fold).
+- **`overallAccess(report)`** — the Access score and band: a weighted mean of
+  the amenity sections present (`ACCESS_WEIGHTS`: transit 4, bike 3, parks 2,
+  walkability 1), banded by `amenityBandForScore` (≥65 excellent, ≥35 typical,
+  matching the backend). `null` when there are no amenity sections.
+- **`meanScore(...scores)`** — plain rounded mean, the Liveability headline
+  number.
 - **`STATUS_LABEL` / `STATUS_VAR`** / **`CATEGORY_LABEL`** — shared display
   strings for `ComplaintStatus` and each complaint bucket key, so
   `ActivitySpine`, `ComplaintDetailModal`, `ComplaintsBrowserModal`, and the

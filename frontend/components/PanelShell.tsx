@@ -1,6 +1,6 @@
 import { ScoreMeter } from "./ScoreMeter";
 import { StatusBadge } from "./StatusBadge";
-import { BAND_VAR, CONFIDENCE_MESSAGE } from "@/lib/score";
+import { BAND_VAR, CONFIDENCE_MESSAGE, CATEGORY_BAND_LABEL } from "@/lib/score";
 import type { Confidence, ScoreBand } from "@/lib/types";
 
 /**
@@ -80,7 +80,7 @@ export function PanelShell({
             <p className="text-xs text-(--text-muted)">{description}</p>
           </div>
         </div>
-        <StatusBadge band={band} />
+        <StatusBadge band={band} text={CATEGORY_BAND_LABEL[band]} />
       </div>
 
       <div className="flex items-center gap-4 sm:gap-5">

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { AMENITY_CATEGORIES } from "@/lib/categories";
 import {
   ACCESS_VERDICT,
   BAND_LABEL,
   BAND_VAR,
   BAND_VERDICT,
   CATEGORY_LABEL,
-  overallAmenityBand,
+  overallAccess,
   overallBand,
 } from "@/lib/score";
 import type { ReportResponse } from "@/lib/types";
@@ -84,11 +83,7 @@ export function FeaturedCard({
   // Undefined on a showcase document cached before this feature shipped -
   // then there is nothing to fold into a second chip, and the card shows
   // only the liveability verdict, same as before amenities existed.
-  const amenityCats = AMENITY_CATEGORIES.filter((c) => data[c.key] != null);
-  const accessBand =
-    amenityCats.length > 0
-      ? overallAmenityBand(...amenityCats.map((c) => data[c.key]!.band))
-      : null;
+  const accessBand = overallAccess(data)?.band ?? null;
 
   const topBuildingCat = Object.entries(buildingHealth.counts).sort(
     ([, a], [, b]) => b - a,

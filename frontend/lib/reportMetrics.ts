@@ -1,6 +1,6 @@
-import { AMENITY_CATEGORIES, COMPLAINT_CATEGORIES } from "./categories";
+import { COMPLAINT_CATEGORIES } from "./categories";
 import { AMENITY_BUCKET_LABEL, formatWalk, nearestMetric } from "./amenities";
-import { meanScore, overallAmenityBand, overallBand } from "./score";
+import { meanScore, overallAccess, overallBand } from "./score";
 import type { AmenityBand, ComplaintBand, ReportResponse, TrendPoint } from "./types";
 
 /** "YYYY-MM-DD" for `months` months ago, for comparing against Complaint.date. */
@@ -80,15 +80,10 @@ export function computeOverviewMetrics(report: ReportResponse): OverviewMetrics 
     report.blockQuality.score,
   );
 
-  const amenityCats = AMENITY_CATEGORIES.filter((c) => report[c.key] != null);
-  const hasAccess = amenityCats.length > 0;
-  const amenitySections = amenityCats.map((c) => report[c.key]!);
-  const accessBand = hasAccess
-    ? overallAmenityBand(...amenitySections.map((s) => s.band))
-    : "excellent";
-  const accessScore = hasAccess
-    ? meanScore(...amenitySections.map((s) => s.score))
-    : null;
+  const access = overallAccess(report);
+  const hasAccess = access !== null;
+  const accessBand = access?.band ?? "excellent";
+  const accessScore = access?.score ?? null;
 
   const transit = report.transitAccess;
   let transitWalk: string | null = null;

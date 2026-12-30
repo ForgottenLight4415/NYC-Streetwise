@@ -1,4 +1,5 @@
 import { AMENITY_BUCKET_LABEL, formatWalk, nearestMetric } from "./amenities";
+import { AMENITY_CATEGORIES } from "./categories";
 import { CITYWIDE_BASELINE } from "./citywide-baseline";
 import type {
   AmenityBand,
@@ -8,9 +9,12 @@ import type {
   BuildingCounts,
   ComplaintBand,
   ComplaintStatus,
+  ReportResponse,
   ScoreBand,
   ScoreSection,
 } from "./types";
+
+type AmenityCategoryKey = (typeof AMENITY_CATEGORIES)[number]["key"];
 
 export function bandForScore(score: number): ComplaintBand {
   if (score >= 70) return "good";
@@ -27,6 +31,13 @@ export const BAND_LABEL: Record<ScoreBand, string> = {
   excellent: "Excellent",
   typical: "Good",
   carDependent: "Car Dependent",
+};
+
+/** BAND_LABEL for a single category's badge. One weak tier (say, parks) doesn't
+ *  mean the address needs a car; only the overall access score says that. */
+export const CATEGORY_BAND_LABEL: Record<ScoreBand, string> = {
+  ...BAND_LABEL,
+  carDependent: "Limited",
 };
 
 /** Generic across both vocabularies — same reasoning as BAND_LABEL above. */
@@ -75,27 +86,52 @@ export function overallBand(...bands: ComplaintBand[]): ComplaintBand {
 }
 
 /**
- * The amenity analogue of overallBand — worst band across any number of
- * amenity sections. A separate function rather than a shared one parameterized
- * by vocabulary: the two band orders rank in opposite directions relative to
- * their own "first" entry (best-first here vs. best-first there too, but
- * different words), and keeping them separate is what makes passing a
- * ComplaintBand into the amenity fold (or vice versa) a type error instead of
- * a silent -1 from `indexOf`.
- *
- * Zero args -> "excellent", the amenity fold's identity — mirrors overallBand's
- * "zero args must not out-rank every real input" reasoning.
+ * How much each access tier counts toward the overall access score. A plain
+ * worst-of fold let one weak tier (usually walkability) label an address with
+ * excellent transit "car-dependent", so the tiers are weighted by how much
+ * each says about getting around without a car. Keyed by every amenity
+ * category, so adding one without a weight is a build error.
  */
-export function overallAmenityBand(...bands: AmenityBand[]): AmenityBand {
-  const order: AmenityBand[] = ["excellent", "typical", "carDependent"];
-  if (bands.length === 0) return "excellent";
-  return order[Math.max(...bands.map((b) => order.indexOf(b)))];
+export const ACCESS_WEIGHTS: Record<AmenityCategoryKey, number> = {
+  transitAccess: 4,
+  bikeAccess: 3,
+  parksAccess: 2,
+  walkabilityAccess: 1,
+};
+
+/** Mirrors the backend's AMENITY_BAND_THRESHOLDS (config/constants.js). */
+export function amenityBandForScore(score: number): AmenityBand {
+  if (score >= 65) return "excellent";
+  if (score >= 35) return "typical";
+  return "carDependent";
+}
+
+/**
+ * The overall access score and band, as a weighted mean over whichever amenity
+ * sections the report has — a missing tier drops out of both sum and divisor
+ * rather than counting as zero. The band is read off the score, so the two
+ * can't disagree. Null when the report has no amenity sections at all.
+ */
+export function overallAccess(
+  report: ReportResponse,
+): { score: number; band: AmenityBand } | null {
+  let weighted = 0;
+  let totalWeight = 0;
+  for (const { key } of AMENITY_CATEGORIES) {
+    const section = report[key];
+    if (!section) continue;
+    weighted += section.score * ACCESS_WEIGHTS[key];
+    totalWeight += ACCESS_WEIGHTS[key];
+  }
+  if (totalWeight === 0) return null;
+  const score = Math.round(weighted / totalWeight);
+  return { score, band: amenityBandForScore(score) };
 }
 
 /**
  * Plain mean of component scores, rounded to the nearest integer — the
- * headline number for a section built from several sub-scores (liveability,
- * access). Deliberately not Math.min: the band already flags a weak
+ * headline number for liveability. (Access is weighted instead — see
+ * overallAccess.) Deliberately not Math.min: the band already flags a weak
  * component via overallBand, so the number's job is to summarize overall
  * quality rather than discard every component but the worst.
  */
@@ -253,7 +289,8 @@ export function explainVerdict(
  * One-line "why this rating" summary for the access half of the banner.
  *
  * Mirrors explainVerdict's shape but reads distances, not counts. Leads with
- * whichever tier actually set the access band, and within that tier with the
+ * the tiers that share the overall access band (all tiers if the weighted
+ * score landed in a band none of them has), and within those with the
  * single nearest amenity — the one detail in the whole section a reader can
  * independently check against a map.
  */

@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { formatDistance } from "@/lib/amenities";
-import { AMENITY_CATEGORIES } from "@/lib/categories";
 import { useReport } from "@/lib/hooks";
 import { RENTING_FACTS } from "@/lib/renting-facts";
 import {
   ACCESS_VERDICT,
   BAND_VAR,
   BAND_VERDICT,
-  overallAmenityBand,
+  overallAccess,
   overallBand,
 } from "@/lib/score";
 import type {
@@ -120,11 +119,7 @@ function Card({
   data: ReportResponse;
 }) {
   const band = overallBand(data.buildingHealth.band, data.blockQuality.band);
-  const amenityCats = AMENITY_CATEGORIES.filter((c) => data[c.key] != null);
-  const accessBand =
-    amenityCats.length > 0
-      ? overallAmenityBand(...amenityCats.map((c) => data[c.key]!.band))
-      : null;
+  const accessBand = overallAccess(data)?.band ?? null;
 
   return (
     <Link
