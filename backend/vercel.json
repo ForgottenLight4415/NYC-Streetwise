@@ -1,9 +1,6 @@
 {
+  "framework": null,
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/index.html"
-    },
     {
       "source": "/health",
       "destination": "/api/index"
