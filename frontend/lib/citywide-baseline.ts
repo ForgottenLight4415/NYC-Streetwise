@@ -36,7 +36,7 @@ export const CITYWIDE_BASELINE: {
   tiers: BaselineTier[];
 } = {
   windowMonths: 24,
-  sampleSize: 248,
+  sampleSize: 250,
   version: "v1",
   tiers: [
     {
@@ -44,12 +44,12 @@ export const CITYWIDE_BASELINE: {
       radiusMeters: 25,
       colorVar: "--series-building",
       buckets: [
-        { key: "heatHotWater", median: 35, p90: 169 },
-        { key: "unsanitaryCondition", median: 11, p90: 47 },
-        { key: "plumbing", median: 10, p90: 59 },
-        { key: "repairs", median: 11, p90: 67 },
-        { key: "electricGas", median: 7, p90: 48 },
-        { key: "buildingSafety", median: 2, p90: 13 },
+        { key: "heatHotWater", median: 32, p90: 153 },
+        { key: "unsanitaryCondition", median: 11, p90: 44 },
+        { key: "plumbing", median: 9, p90: 58 },
+        { key: "repairs", median: 10, p90: 65 },
+        { key: "electricGas", median: 6, p90: 44 },
+        { key: "buildingSafety", median: 2, p90: 14 },
       ],
     },
     {
@@ -57,12 +57,12 @@ export const CITYWIDE_BASELINE: {
       radiusMeters: 350,
       colorVar: "--series-block",
       buckets: [
-        { key: "noise", median: 1000, p90: 3775 },
-        { key: "parking", median: 1326, p90: 3001 },
-        { key: "streetCondition", median: 108, p90: 229 },
-        { key: "sanitation", median: 309, p90: 720 },
-        { key: "infrastructure", median: 308, p90: 620 },
-        { key: "publicSafety", median: 61, p90: 495 },
+        { key: "noise", median: 1012, p90: 4008 },
+        { key: "parking", median: 1314, p90: 2871 },
+        { key: "streetCondition", median: 110, p90: 231 },
+        { key: "sanitation", median: 307, p90: 730 },
+        { key: "infrastructure", median: 305, p90: 627 },
+        { key: "publicSafety", median: 61, p90: 487 },
       ],
     },
   ],
